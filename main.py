@@ -65,3 +65,66 @@ Lista1.display()
 
 #Insertar al inicio
 #Insertar al medio
+"""
+
+class Node:
+    def __init__(self, contenido):
+        self.data = contenido
+        self.next = None
+
+class ListaSimplementeEnlazada:
+    def __init__(self):
+        self.inicio = None
+    def insertarAlFinal(self, contenido):
+        nuevoNodo= Node(contenido)
+        if self.inicio is None:
+            self.inicio = nuevoNodo
+        else:
+            actual=self.inicio
+            while actual.next is not None:
+                actual = actual.next
+            actual.next = nuevoNodo
+        return self.inicio
+    def Display(self):
+        actual=self.inicio
+        while actual:
+            print(actual.data, end="->")
+            actual=actual.next
+        print("None")
+    def eliminarEnPosicion(self, posicion):
+        # Lista vacía
+        if self.inicio is None:
+            print("La lista está vacía.")
+            return
+        # Eliminar el primer nodo
+        if posicion == 0:
+            self.inicio = self.inicio.next
+            return
+        actual = self.inicio
+        contador = 0
+        # Buscar el nodo anterior a la posición
+        while actual.next is not None and contador < posicion - 1:
+            actual = actual.next
+            contador += 1
+        # Verificar si la posición existe
+        if actual.next is None:
+            print("Posición fuera de rango.")
+            return
+        # Saltar el nodo que se desea eliminar
+        actual.next = actual.next.next
+
+    def eliminarAlInicio(self):
+        if self.inicio is None:
+            print("Lista Vacia")
+            return
+        self.inicio= self.inicio.next
+
+Lista1=ListaSimplementeEnlazada()
+Lista1.insertarAlFinal(10)
+Lista1.insertarAlFinal(20)
+Lista1.insertarAlFinal(30)
+Lista1.insertarAlFinal(40)
+Lista1.eliminarAlInicio()
+Lista1.eliminarEnPosicion(1)
+Lista1.Display()
+"""
